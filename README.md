@@ -116,17 +116,17 @@ Popularity is calculated once from the training split for the evaluation. The mo
 
 The model pivots training ratings into a user-by-movie matrix. Missing user/movie ratings are filled with zero. It then computes cosine similarity between movie columns:
 
-\[
+$$
 \operatorname{sim}(i,j) = \frac{\mathbf{x}_i \cdot \mathbf{x}_j}{\|\mathbf{x}_i\|_2\,\|\mathbf{x}_j\|_2}
-\]
+$$
 
-Here, \(\mathbf{x}_i\) is the vector of training ratings for movie \(i\) across users. For a user \(u\) and candidate movie \(j\), the implementation calculates:
+Here, $\mathbf{x}_i$ is the vector of training ratings for movie $i$ across users. For a user $u$ and candidate movie $j$, the implementation calculates:
 
-\[
+$$
 \operatorname{score}(u,j) = \sum_{i \in I_u^{train}} r_{ui}\,\operatorname{sim}(i,j)
-\]
+$$
 
-where \(I_u^{train}\) is the set of movies rated by user \(u\) in the training data, and \(r_{ui}\) is that user's rating. Movies already rated in training are excluded, then the remaining candidates are sorted by descending score.
+where $I_u^{train}$ is the set of movies rated by user $u$ in the training data, and $r_{ui}$ is that user's rating. Movies already rated in training are excluded, then the remaining candidates are sorted by descending score.
 
 This is an unnormalized weighted sum: the implementation does not center ratings or divide by the sum of similarities. The score is a ranking value, not a probability.
 
